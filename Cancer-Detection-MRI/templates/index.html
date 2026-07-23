@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cancer Detection using MRI</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Cancer Detection using MRI Images</h1>
+        <p>Upload an MRI image to predict whether it is benign or malignant.</p>
+
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" />
+            <button type="submit">Predict</button>
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if prediction %}
+            <div class="result-card">
+                <h2>Result</h2>
+                <p><strong>Prediction:</strong> {{ prediction }}</p>
+                <p><strong>Confidence:</strong> {{ confidence }}%</p>
+                {% if filename %}
+                    <div class="preview">
+                        <img src="/uploads/{{ filename }}" alt="Uploaded MRI" />
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
